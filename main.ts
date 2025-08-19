@@ -45,6 +45,10 @@ export function createHandler(kv: Deno.Kv) {
   });
 
   return async function handler(req: Request): Promise<Response> {
+    if (req.headers.get("Authorization") !== ACCESS_TOKEN) {
+      return new Response("Unauthorized", { status: 401 });
+    }
+
     const url = new URL(req.url);
 
     if (req.method === "POST" && url.pathname === "/notify") {
